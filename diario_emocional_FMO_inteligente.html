@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre Mim e Meus Dias — Faculdade de Medicina de Olinda</title>
+<style>
+:root{
+  --navy:#062744;
+  --navy2:#0b3c66;
+  --blue:#1f5f92;
+  --blue-soft:#eaf2f9;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --ink:#172534;
+  --muted:#607080;
+  --line:#d5e1ec;
+  --danger:#9b4654;
+  --danger-soft:#fff2f4;
+  --ok:#3f705d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,#041a2d,#062744 50%,#0b3c66);color:#fff;padding:32px 18px 28px}
+.wrap{max-width:1100px;margin:auto}
+.brand{font-size:14px;text-transform:uppercase;letter-spacing:.09em;font-weight:800;opacity:.98;margin-bottom:10px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 8px}
+.subtitle{margin:0;opacity:.94;font-size:17px}
+.badge{display:inline-block;margin-top:14px;border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:6px 10px;font-size:13px}
+nav{position:sticky;top:0;z-index:20;background:rgba(244,247,251,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;padding:10px 12px;display:flex;gap:8px;overflow:auto}
+.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 12px;cursor:pointer;font-weight:650}
+.nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:1100px;margin:20px auto;padding:0 14px 70px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 7px 22px rgba(11,47,83,.05)}
+.card h2,.card h3{margin-top:0;color:var(--navy)}
+.grid{display:grid;gap:14px}
+.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+label{display:block;font-weight:700;margin:10px 0 6px}
+small,.help{color:var(--muted)}
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{
+ width:100%;border:1px solid #cbd8e5;background:#fff;color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit
+}
+textarea{min-height:98px;resize:vertical}
+input[type=range]{width:100%}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px}
+.checks label{font-weight:500;margin:0;background:#f8fbfd;border:1px solid var(--line);padding:9px 10px;border-radius:11px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+button.primary,button.secondary,button.danger{
+ border:0;border-radius:12px;padding:10px 14px;font-weight:750;cursor:pointer
+}
+button.primary{background:var(--navy);color:#fff}
+button.secondary{background:var(--blue-soft);color:var(--navy)}
+button.danger{background:#f8e7ea;color:var(--danger)}
+.notice{padding:14px;border-left:4px solid var(--navy);background:var(--blue-soft);border-radius:10px}
+.support{background:linear-gradient(135deg,#edf5fb,#ffffff);border:1px solid #c8dae9;border-radius:16px;padding:16px}
+.support strong{color:var(--navy)}
+.contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.contact a{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:9px 12px;border-radius:10px;font-weight:750}
+.contact a.alt{background:#e5eff7;color:var(--navy);border:1px solid #c4d7e8}
+.safety{background:var(--danger-soft);border:1px solid #ecc6cc;border-radius:14px;padding:15px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.kpi strong{display:block;font-size:28px;color:var(--navy)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:14px}
+footer{color:var(--muted);font-size:13px;margin-top:30px}
+.hidden{display:none!important}
+a{color:#164f7c}
+
+.recommendations{display:grid;gap:10px;margin-top:12px}
+.rec{border:1px solid #cbdbea;background:#f7fbfe;border-radius:14px;padding:13px 14px}
+.rec strong{display:block;color:var(--navy);margin-bottom:3px}
+.rec.priority{border-color:#e6b9c0;background:#fff5f6}
+.autosave{font-size:13px;color:var(--ok);font-weight:700;margin-left:4px}
+.week-dashboard{display:grid;gap:14px}
+.week-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.week-stat{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px}
+.week-stat strong{display:block;color:var(--navy);font-size:22px}
+.chart-box{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px;overflow:hidden}
+.chart-box svg{width:100%;height:auto;display:block}
+.chart-legend{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0;font-size:13px;color:var(--muted)}
+.legend-item{display:flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border-radius:999px;display:inline-block}
+.week-faces{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:10px}
+.face-day{text-align:center;border:1px solid var(--line);border-radius:12px;padding:9px;background:#f9fbfd}
+.face-day .emoji{font-size:28px;display:block}
+.face-day small{display:block}
+.tip-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media print{
+ nav,.actions,.no-print{display:none!important}
+ section{display:block!important;page-break-before:always}
+ body{background:#fff}
+ .card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">Faculdade de Medicina de Olinda — FMO</div>
+    <h1>Entre Mim e Meus Dias</h1>
+    <p class="subtitle">Diário Emocional Digital • observar, nomear, compreender e cuidar</p>
+    <span class="badge">Produto educativo em saúde mental • registros salvos no próprio navegador</span>
+  </div>
+</header>
+
+<nav>
+  <div class="nav">
+    <button class="tab active" data-tab="inicio">Início</button>
+    <button class="tab" data-tab="diario">Registro diário</button>
+    <button class="tab" data-tab="semana">Revisão semanal</button>
+    <button class="tab" data-tab="mes">Revisão mensal</button>
+    <button class="tab" data-tab="cuidado">Plano de cuidado</button>
+    <button class="tab" data-tab="historico">Histórico</button>
+  </div>
+</nav>
+
+<main>
+<section id="inicio" class="active">
+  <div class="card">
+    <h2>Um espaço para perceber como você está</h2>
+    <p>Este diário foi elaborado para apoiar a auto-observação, a expressão emocional, a organização dos pensamentos, o reconhecimento de necessidades e a identificação de estratégias de autocuidado. Não é um instrumento diagnóstico e não substitui acompanhamento profissional.</p>
+    <div class="grid three">
+      <div class="kpi"><strong>1</strong>Registre como você está, sem julgamento.</div>
+      <div class="kpi"><strong>2</strong>Observe corpo, pensamentos, situações e necessidades.</div>
+      <div class="kpi"><strong>3</strong>Revise padrões e procure apoio quando necessário.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Rede local de apoio</h3>
+    <div class="support">
+      <strong>USF Azeitona II — Peixinhos, Olinda</strong>
+      <p><strong>Endereço:</strong> Rua Veleiro, 559, Peixinhos, Olinda – PE, CEP 53220-790.</p>
+      <p><strong>Contatos:</strong> (81) 3426-3433 / (81) 3244-9077.</p>
+      <div class="contact">
+        <a href="tel:+558134263433">Ligar: (81) 3426-3433</a>
+        <a href="tel:+558132449077">Ligar: (81) 3244-9077</a>
+        <a class="alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+Veleiro+559+Peixinhos+Olinda+PE">Ver localização</a>
+      </div>
+      <p class="help">Para confirmar horários, equipe disponível ou forma de atendimento, entre em contato diretamente com a unidade.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Check-in rápido</h3>
+    <div class="grid three">
+      <div><label>Como estou agora?</label>
+        <select id="quickMood"><option>😊 Muito bem</option><option>🙂 Bem</option><option selected>😐 Neutro</option><option>😟 Difícil</option><option>😞 Muito difícil</option></select>
+      </div>
+      <div><label>Do que mais preciso?</label>
+        <select id="quickNeed"><option>Descanso</option><option>Silêncio</option><option>Companhia</option><option>Conversar</option><option>Organização</option><option>Comer ou beber água</option><option>Movimentar o corpo</option><option>Ajuda profissional</option></select>
+      </div>
+      <div><label>Uma pequena ação possível</label><input type="text" id="quickAction" placeholder="Ex.: beber água e fazer uma pausa"></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="go('diario')">Fazer registro completo</button></div>
+  </div>
+
+  <div class="notice"><strong>Privacidade:</strong> os registros são armazenados somente neste navegador. Se os dados do navegador forem apagados, os registros podem desaparecer. Use a função de backup regularmente.</div>
+</section>
+
+<section id="diario">
+  <div class="card">
+    <h2>Registro emocional diário</h2>
+    <div class="grid three">
+      <div><label>Data</label><input type="date" id="date"></div>
+      <div><label>Hora</label><input type="time" id="time"></div>
+      <div><label>Onde estou?</label><input type="text" id="place" placeholder="Casa, trabalho, faculdade..."></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>1. Como foi o meu dia até aqui?</h3>
+    <label>O que aconteceu de mais importante?</label><textarea id="daySummary"></textarea>
+    <label>O que mais ocupou meus pensamentos?</label><textarea id="mindFocus"></textarea>
+    <label>Existe algo que eu gostaria que tivesse sido diferente?</label><textarea id="different"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>2. Termômetro emocional</h3>
+    <div class="grid two">
+      <div><label>Humor: <span id="moodVal">5</span>/10</label><input type="range" id="mood" min="0" max="10" value="5"><div class="scale"><span>muito difícil</span><span>muito bem</span></div></div>
+      <div><label>Ansiedade: <span id="anxietyVal">5</span>/10</label><input type="range" id="anxiety" min="0" max="10" value="5"><div class="scale"><span>nenhuma</span><span>muito intensa</span></div></div>
+      <div><label>Energia: <span id="energyVal">5</span>/10</label><input type="range" id="energy" min="0" max="10" value="5"><div class="scale"><span>muito baixa</span><span>muito alta</span></div></div>
+      <div><label>Estresse: <span id="stressVal">5</span>/10</label><input type="range" id="stress" min="0" max="10" value="5"><div class="scale"><span>baixo</span><span>muito alto</span></div></div>
+      <div><label>Esperança: <span id="hopeVal">5</span>/10</label><input type="range" id="hope" min="0" max="10" value="5"><div class="scale"><span>muito baixa</span><span>muito alta</span></div></div>
+      <div><label>Conexão com outras pessoas: <span id="connectionVal">5</span>/10</label><input type="range" id="connection" min="0" max="10" value="5"><div class="scale"><span>isolamento</span><span>conexão</span></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3. Emoções presentes</h3>
+    <div class="checks" id="emotions">
+      <label><input type="checkbox" value="Alegria"> Alegria</label>
+      <label><input type="checkbox" value="Tristeza"> Tristeza</label>
+      <label><input type="checkbox" value="Ansiedade"> Ansiedade</label>
+      <label><input type="checkbox" value="Raiva"> Raiva</label>
+      <label><input type="checkbox" value="Medo"> Medo</label>
+      <label><input type="checkbox" value="Culpa"> Culpa</label>
+      <label><input type="checkbox" value="Vergonha"> Vergonha</label>
+      <label><input type="checkbox" value="Frustração"> Frustração</label>
+      <label><input type="checkbox" value="Solidão"> Solidão</label>
+      <label><input type="checkbox" value="Alívio"> Alívio</label>
+      <label><input type="checkbox" value="Calma"> Calma</label>
+      <label><input type="checkbox" value="Gratidão"> Gratidão</label>
+      <label><input type="checkbox" value="Esperança"> Esperança</label>
+      <label><input type="checkbox" value="Insegurança"> Insegurança</label>
+      <label><input type="checkbox" value="Cansaço"> Cansaço</label>
+      <label><input type="checkbox" value="Entusiasmo"> Entusiasmo</label>
+    </div>
+    <label>Outra emoção</label><input type="text" id="otherEmotion">
+    <label>Qual emoção foi mais forte? O que ela parecia sinalizar?</label><textarea id="mainEmotion"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>4. Meu corpo</h3>
+    <div class="checks" id="body">
+      <label><input type="checkbox" value="Tensão muscular"> Tensão muscular</label>
+      <label><input type="checkbox" value="Dor de cabeça"> Dor de cabeça</label>
+      <label><input type="checkbox" value="Coração acelerado"> Coração acelerado</label>
+      <label><input type="checkbox" value="Respiração curta"> Respiração curta</label>
+      <label><input type="checkbox" value="Nó no estômago"> Nó no estômago</label>
+      <label><input type="checkbox" value="Fadiga"> Fadiga</label>
+      <label><input type="checkbox" value="Agitação"> Agitação</label>
+      <label><input type="checkbox" value="Sono"> Sono</label>
+      <label><input type="checkbox" value="Choro"> Choro/vontade de chorar</label>
+      <label><input type="checkbox" value="Apetite alterado"> Apetite alterado</label>
+    </div>
+    <label>Outros sinais físicos</label><textarea id="bodyNotes"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>5. Situação, pensamento e interpretação</h3>
+    <label>O que aconteceu antes de eu me sentir assim?</label><textarea id="trigger"></textarea>
+    <label>Qual pensamento apareceu automaticamente?</label><textarea id="autoThought"></textarea>
+    <label>Que significado dei à situação?</label><textarea id="meaning"></textarea>
+    <label>Quanto acreditei nesse pensamento? <span id="beliefVal">50</span>%</label><input type="range" id="belief" min="0" max="100" value="50">
+    <label>Quais fatos parecem apoiar esse pensamento?</label><textarea id="evidenceFor"></textarea>
+    <label>Quais fatos mostram que pode existir outra interpretação?</label><textarea id="evidenceAgainst"></textarea>
+    <label>Uma forma mais equilibrada e gentil de pensar sobre isso</label><textarea id="balancedThought"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>6. Necessidades e limites</h3>
+    <div class="checks" id="needs">
+      <label><input type="checkbox" value="Descanso"> Descanso</label>
+      <label><input type="checkbox" value="Segurança"> Segurança</label>
+      <label><input type="checkbox" value="Acolhimento"> Acolhimento</label>
+      <label><input type="checkbox" value="Espaço"> Espaço/privacidade</label>
+      <label><input type="checkbox" value="Ajuda prática"> Ajuda prática</label>
+      <label><input type="checkbox" value="Ser ouvido"> Ser ouvido(a)</label>
+      <label><input type="checkbox" value="Organização"> Organização</label>
+      <label><input type="checkbox" value="Movimento"> Movimento</label>
+      <label><input type="checkbox" value="Alimentação"> Alimentação/hidratação</label>
+      <label><input type="checkbox" value="Limite"> Colocar limite</label>
+      <label><input type="checkbox" value="Conexão"> Companhia/conexão</label>
+      <label><input type="checkbox" value="Ajuda profissional"> Ajuda profissional</label>
+    </div>
+    <label>O que eu precisava e talvez não consegui pedir?</label><textarea id="unmetNeed"></textarea>
+    <label>Existe algum limite que preciso estabelecer?</label><textarea id="boundary"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>7. Hábitos que podem ter influenciado meu bem-estar</h3>
+    <div class="grid three">
+      <div><label>Horas de sono</label><input type="number" id="sleepHours" min="0" max="24" step=".5"></div>
+      <div><label>Qualidade do sono (0–10)</label><input type="number" id="sleepQuality" min="0" max="10"></div>
+      <div><label>Copos de água</label><input type="number" id="water" min="0" max="30"></div>
+      <div><label>Alimentação</label><select id="food"><option>Regular</option><option>Boa</option><option>Irregular</option><option>Quase não comi</option><option>Comi além do habitual</option></select></div>
+      <div><label>Movimento/atividade física</label><select id="activity"><option>Nenhuma</option><option>Leve</option><option>Moderada</option><option>Intensa</option></select></div>
+      <div><label>Tempo de tela fora de trabalho/estudo</label><input type="number" id="screenTime" min="0" max="24" step=".5"></div>
+    </div>
+    <label>Percebo alguma relação entre esses hábitos e minhas emoções?</label><textarea id="habitReflection"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>8. O que me ajudou hoje?</h3>
+    <div class="checks" id="coping">
+      <label><input type="checkbox" value="Respiração"> Respiração consciente</label>
+      <label><input type="checkbox" value="Conversa"> Conversar com alguém</label>
+      <label><input type="checkbox" value="Caminhada"> Caminhar/mover o corpo</label>
+      <label><input type="checkbox" value="Pausa"> Fazer uma pausa</label>
+      <label><input type="checkbox" value="Música"> Ouvir música</label>
+      <label><input type="checkbox" value="Banho"> Tomar banho</label>
+      <label><input type="checkbox" value="Natureza"> Contato com natureza</label>
+      <label><input type="checkbox" value="Escrita"> Escrever</label>
+      <label><input type="checkbox" value="Organização"> Organizar uma tarefa</label>
+      <label><input type="checkbox" value="Ajuda profissional"> Procurar ajuda profissional</label>
+    </div>
+    <label>O que funcionou melhor?</label><textarea id="whatHelped"></textarea>
+    <label>O que tentei e não ajudou desta vez?</label><textarea id="didntHelp"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>9. Gratidão, conquistas e autocuidado</h3>
+    <label>Uma coisa difícil que consegui atravessar</label><textarea id="smallWin"></textarea>
+    <label>Três coisas pelas quais sou grato(a) hoje</label><textarea id="gratitude"></textarea>
+    <label>Algo de que me orgulho em mim</label><textarea id="pride"></textarea>
+    <label>Que cuidado posso oferecer a mim nas próximas 24 horas?</label><textarea id="nextCare"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>10. Apoio e conexão</h3>
+    <label>Quem me fez bem hoje?</label><textarea id="goodInteraction"></textarea>
+    <label>Com quem eu gostaria de conversar?</label><input type="text" id="wantTalk">
+    <label>O que eu gostaria de dizer ou pedir?</label><textarea id="supportRequest"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>11. Check-in de segurança</h3>
+    <label>Hoje tive pensamentos de me machucar, desaparecer ou não querer estar vivo(a)?</label>
+    <select id="risk" onchange="toggleRisk();updateAdvice();debounceAutoSave()">
+      <option value="nao">Não</option>
+      <option value="passageiro">Sim, de forma passageira</option>
+      <option value="intenso">Sim, de forma intensa ou repetida</option>
+      <option value="risco">Sim, e sinto que posso agir</option>
+    </select>
+    <div id="riskBox" class="safety hidden" style="margin-top:12px">
+      <strong>Procure apoio agora.</strong>
+      <p>Fique perto de uma pessoa de confiança e procure um serviço de saúde. Se sentir que existe risco imediato de agir contra si, busque atendimento de urgência.</p>
+      <p><strong>CVV — Centro de Valorização da Vida:</strong> <a href="tel:+55188">188</a> ou <a href="https://www.cvv.org.br/chat/" target="_blank" rel="noopener">chat do CVV</a>.</p>
+      <p><strong>USF Azeitona II:</strong> Rua Veleiro, 559, Peixinhos, Olinda – PE. Telefones: <a href="tel:+558134263433">(81) 3426-3433</a> / <a href="tel:+558132449077">(81) 3244-9077</a>.</p>
+    </div>
+  </div>
+
+  <div class="card" id="personalAdviceCard">
+    <div class="tip-title">
+      <h3 style="margin:0">12. Sugestões de cuidado para este momento</h3>
+      <button class="secondary" type="button" onclick="updateAdvice()">Atualizar sugestões</button>
+    </div>
+    <p class="help">As sugestões abaixo são educativas e se adaptam ao que você registrou. Elas não são diagnóstico nem substituem avaliação profissional.</p>
+    <div id="adviceBox" class="recommendations"></div>
+  </div>
+
+  <div class="card">
+    <h3>13. Fechamento do dia <span id="autosaveStatus" class="autosave">• salvamento automático ativo</span></h3>
+    <label>Se eu resumisse meu dia em uma frase</label><input type="text" id="dayPhrase">
+    <label>Uma intenção realista para amanhã</label><input type="text" id="tomorrowIntention">
+    <label>O que quero lembrar quando reler este registro?</label><textarea id="remember"></textarea>
+    <div class="actions">
+      <button class="primary" onclick="saveDaily()">Salvar registro</button>
+      <button class="secondary" onclick="loadDaily()">Carregar esta data</button>
+      <button class="secondary" onclick="clearForm()">Limpar formulário</button>
+    </div>
+    <div id="saveMsg" class="notice hidden"></div>
+  </div>
+</section>
+
+<section id="semana">
+  <div class="card">
+    <h2>Como foi minha semana?</h2>
+    <p class="help">Este painel é criado automaticamente a partir dos registros dos últimos 7 dias disponíveis.</p>
+    <div id="weekDashboard" class="week-dashboard">
+      <div class="notice">Faça registros diários para que o gráfico e o resumo semanal apareçam aqui.</div>
+    </div>
+    <div class="actions"><button class="secondary" type="button" onclick="renderWeekDashboard()">Atualizar gráfico</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Revisão semanal reflexiva</h2>
+    <label>Semana de referência</label><input type="text" id="weekRef" placeholder="Ex.: 10 a 16 de agosto de 2026">
+    <label>Quais emoções apareceram com mais frequência?</label><textarea id="weekEmotions"></textarea>
+    <label>Quais situações ou gatilhos se repetiram?</label><textarea id="weekTriggers"></textarea>
+    <label>Quando me senti melhor? O que estava acontecendo?</label><textarea id="weekBetter"></textarea>
+    <label>Quando me senti pior? O que estava acontecendo?</label><textarea id="weekWorse"></textarea>
+    <label>Quais pensamentos se repetiram?</label><textarea id="weekThoughts"></textarea>
+    <label>Quais necessidades ficaram mais claras?</label><textarea id="weekNeeds"></textarea>
+    <label>O que realmente ajudou?</label><textarea id="weekHelped"></textarea>
+    <label>Que hábito merece atenção?</label><textarea id="weekHabit"></textarea>
+    <label>Existe conversa, limite ou pedido de ajuda necessário?</label><textarea id="weekConversation"></textarea>
+    <label>Três pequenas conquistas da semana</label><textarea id="weekWins"></textarea>
+    <label>Prioridade emocional da próxima semana</label><textarea id="weekPriority"></textarea>
+    <div class="actions"><button class="primary" onclick="saveReview('week')">Salvar revisão semanal</button></div>
+  </div>
+</section>
+
+<section id="mes">
+  <div class="card">
+    <h2>Revisão mensal</h2>
+    <label>Mês de referência</label><input type="text" id="monthRef" placeholder="Ex.: agosto de 2026">
+    <label>O que mais marcou meu mês emocionalmente?</label><textarea id="monthMark"></textarea>
+    <label>Que padrões percebi no humor, ansiedade, energia ou estresse?</label><textarea id="monthPatterns"></textarea>
+    <label>Quais relações me fizeram bem? Quais me desgastaram?</label><textarea id="monthRelations"></textarea>
+    <label>Como ficaram sono, alimentação, movimento e descanso?</label><textarea id="monthHabits"></textarea>
+    <label>Em que situações lidei melhor do que antes?</label><textarea id="monthGrowth"></textarea>
+    <label>Que dificuldade continua pedindo atenção?</label><textarea id="monthDifficulty"></textarea>
+    <label>Preciso procurar ou manter apoio profissional?</label><textarea id="monthProfessional"></textarea>
+    <label>O que quero levar para o próximo mês?</label><textarea id="monthCarry"></textarea>
+    <label>O que quero fazer de outro modo?</label><textarea id="monthRelease"></textarea>
+    <div class="actions"><button class="primary" onclick="saveReview('month')">Salvar revisão mensal</button></div>
+  </div>
+</section>
+
+<section id="cuidado">
+  <div class="card">
+    <h2>Meu plano pessoal de cuidado</h2>
+    <p class="help">É melhor preencher este plano em um momento de maior estabilidade, para consultá-lo quando estiver mais difícil pensar com clareza.</p>
+    <label>1. Sinais de que estou entrando em um período de maior sofrimento</label><textarea id="careSigns"></textarea>
+    <label>2. Coisas simples que costumam me ajudar</label><textarea id="careSelf"></textarea>
+    <label>3. Pessoas com quem posso falar</label><textarea id="carePeople"></textarea>
+    <label>4. Lugares onde me sinto mais seguro(a)</label><textarea id="carePlaces"></textarea>
+    <label>5. Profissionais ou serviços que posso procurar</label><textarea id="careServices"></textarea>
+    <label>6. Motivos, vínculos, projetos ou valores que quero lembrar</label><textarea id="careReasons"></textarea>
+    <label>7. O que posso afastar temporariamente para reduzir riscos e impulsividade?</label><textarea id="careReduce"></textarea>
+    <label>8. Uma frase que quero ler em um momento difícil</label><textarea id="carePhrase"></textarea>
+
+    <div class="support">
+      <strong>USF Azeitona II</strong>
+      <p>Rua Veleiro, 559, Peixinhos, Olinda – PE.</p>
+      <p>Contatos: (81) 3426-3433 / (81) 3244-9077.</p>
+      <div class="contact">
+        <a href="tel:+558134263433">Ligar para a UBS</a>
+        <a class="alt" href="https://www.google.com/maps/search/?api=1&query=Rua+Veleiro+559+Peixinhos+Olinda+PE" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+
+    <div class="safety" style="margin-top:12px">
+      <strong>Apoio emocional</strong>
+      <p>CVV — Centro de Valorização da Vida: <a href="tel:+55188">188</a> ou <a href="https://www.cvv.org.br/chat/" target="_blank" rel="noopener">chat do CVV</a>.</p>
+    </div>
+
+    <div class="actions"><button class="primary" onclick="saveCare()">Salvar plano de cuidado</button></div>
+  </div>
+</section>
+
+<section id="historico">
+  <div class="card">
+    <h2>Histórico e backup</h2>
+    <div class="grid three">
+      <div class="kpi"><strong id="entryCount">0</strong>registros diários</div>
+      <div class="kpi"><strong id="avgMood">—</strong>média de humor</div>
+      <div class="kpi"><strong id="avgAnxiety">—</strong>média de ansiedade</div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="renderHistory()">Atualizar histórico</button>
+      <button class="secondary" onclick="exportJSON()">Exportar backup (.json)</button>
+      <button class="secondary" onclick="exportCSV()">Exportar resumo (.csv)</button>
+      <button class="secondary" onclick="window.print()">Imprimir / salvar em PDF</button>
+      <button class="danger" onclick="deleteAll()">Apagar todos os dados</button>
+    </div>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>Data</th><th>Humor</th><th>Ansiedade</th><th>Energia</th><th>Estresse</th><th>Frase do dia</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Faculdade de Medicina de Olinda — FMO</strong></p>
+    <p><strong>Nota ética:</strong> esta ferramenta tem finalidade educativa, de auto-observação e promoção do autocuidado. Não realiza diagnóstico e não substitui psicoterapia, consulta médica ou atendimento de urgência.</p>
+  </footer>
+</section>
+</main>
+
+<script>
+const dailyIds=['date','time','place','daySummary','mindFocus','different','mood','anxiety','energy','stress','hope','connection','otherEmotion','mainEmotion','bodyNotes','trigger','autoThought','meaning','belief','evidenceFor','evidenceAgainst','balancedThought','unmetNeed','boundary','sleepHours','sleepQuality','water','food','activity','screenTime','habitReflection','whatHelped','didntHelp','smallWin','gratitude','pride','nextCare','goodInteraction','wantTalk','supportRequest','risk','dayPhrase','tomorrowIntention','remember'];
+const groups=['emotions','body','needs','coping'];
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+function go(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ document.getElementById(id).classList.add('active');
+ if(id==='historico')renderHistory();
+ if(id==='semana')renderWeekDashboard();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function localDate(){
+ const d=new Date(), off=d.getTimezoneOffset();
+ return new Date(d.getTime()-off*60000).toISOString().slice(0,10);
+}
+document.getElementById('date').value=localDate();
+document.getElementById('time').value=new Date().toTimeString().slice(0,5);
+
+[['mood','moodVal'],['anxiety','anxietyVal'],['energy','energyVal'],['stress','stressVal'],['hope','hopeVal'],['connection','connectionVal'],['belief','beliefVal']].forEach(([id,out])=>{
+ const el=document.getElementById(id), o=document.getElementById(out);
+ const f=()=>o.textContent=el.value; el.addEventListener('input',f); f();
+});
+
+function checked(group){return [...document.querySelectorAll('#'+group+' input[type=checkbox]:checked')].map(x=>x.value)}
+function setChecked(group,arr=[]){document.querySelectorAll('#'+group+' input[type=checkbox]').forEach(x=>x.checked=arr.includes(x.value))}
+function dailyObject(){
+ const o={}; dailyIds.forEach(id=>o[id]=document.getElementById(id).value);
+ groups.forEach(g=>o[g]=checked(g)); o.savedAt=new Date().toISOString(); return o;
+}
+function saveDaily(){
+ const o=dailyObject(); if(!o.date){alert('Escolha uma data.');return}
+ o.autoSaved=false; localStorage.setItem('fmo_diario_'+o.date,JSON.stringify(o));
+ const m=document.getElementById('saveMsg');m.textContent='Registro salvo neste navegador.';m.classList.remove('hidden');
+ renderHistory();
+}
+function loadDaily(){
+ const d=document.getElementById('date').value, raw=localStorage.getItem('fmo_diario_'+d);
+ if(!raw){alert('Não há registro salvo para esta data.');return}
+ const o=JSON.parse(raw);
+ dailyIds.forEach(id=>{if(o[id]!==undefined)document.getElementById(id).value=o[id]});
+ groups.forEach(g=>setChecked(g,o[g]||[]));
+ ['mood','anxiety','energy','stress','hope','connection','belief'].forEach(id=>document.getElementById(id).dispatchEvent(new Event('input')));
+ toggleRisk();
+}
+function clearForm(){
+ if(!confirm('Limpar o formulário atual? Registros já salvos não serão apagados.'))return;
+ document.querySelectorAll('#diario input[type=text],#diario input[type=number],#diario textarea').forEach(x=>x.value='');
+ document.querySelectorAll('#diario input[type=checkbox]').forEach(x=>x.checked=false);
+ ['mood','anxiety','energy','stress','hope','connection'].forEach(id=>{document.getElementById(id).value=5;document.getElementById(id).dispatchEvent(new Event('input'))});
+ document.getElementById('belief').value=50;document.getElementById('belief').dispatchEvent(new Event('input'));
+ document.getElementById('date').value=localDate();document.getElementById('time').value=new Date().toTimeString().slice(0,5);
+ document.getElementById('risk').value='nao';toggleRisk();
+}
+function toggleRisk(){document.getElementById('riskBox').classList.toggle('hidden',document.getElementById('risk').value==='nao')}
+
+function saveReview(kind){
+ const root=document.getElementById(kind==='week'?'semana':'mes'), o={};
+ root.querySelectorAll('input,textarea,select').forEach(x=>o[x.id]=x.value);
+ const ref=o[kind==='week'?'weekRef':'monthRef']||new Date().toISOString();
+ localStorage.setItem('fmo_'+kind+'_'+ref,JSON.stringify(o));alert('Revisão salva.');
+}
+function saveCare(){
+ const o={};document.querySelectorAll('#cuidado textarea').forEach(x=>o[x.id]=x.value);
+ localStorage.setItem('fmo_care',JSON.stringify(o));alert('Plano de cuidado salvo.');
+}
+(function loadCare(){
+ const raw=localStorage.getItem('fmo_care');if(!raw)return;const o=JSON.parse(raw);
+ Object.entries(o).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});
+})();
+
+function allDaily(){
+ const a=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('fmo_diario_')){try{a.push(JSON.parse(localStorage.getItem(k)))}catch(e){}}}
+ return a.sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+}
+function renderHistory(){
+ const a=allDaily(), body=document.getElementById('historyBody');body.innerHTML='';
+ a.forEach(o=>{const tr=document.createElement('tr');[o.date,o.mood,o.anxiety,o.energy,o.stress,o.dayPhrase||''].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});
+ document.getElementById('entryCount').textContent=a.length;
+ const avg=f=>a.length?(a.reduce((s,o)=>s+(+o[f]||0),0)/a.length).toFixed(1):'—';
+ document.getElementById('avgMood').textContent=avg('mood');document.getElementById('avgAnxiety').textContent=avg('anxiety');
+}
+function dl(name,content,type){
+ const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);
+}
+function exportJSON(){
+ const data={daily:allDaily(),care:localStorage.getItem('fmo_care')?JSON.parse(localStorage.getItem('fmo_care')):null};
+ dl('backup_diario_emocional_FMO.json',JSON.stringify(data,null,2),'application/json');
+}
+function esc(v){return '"'+String(v??'').replaceAll('"','""')+'"'}
+function exportCSV(){
+ let s='Data,Humor,Ansiedade,Energia,Estresse,Esperanca,Conexao,Emocoes,Frase do dia\n';
+ allDaily().forEach(o=>s+=[o.date,o.mood,o.anxiety,o.energy,o.stress,o.hope,o.connection,(o.emotions||[]).join('; '),o.dayPhrase].map(esc).join(',')+'\n');
+ dl('resumo_diario_emocional_FMO.csv','\ufeff'+s,'text/csv;charset=utf-8');
+}
+function deleteAll(){
+ if(!confirm('Tem certeza? Isso apagará todos os dados deste diário neste navegador.'))return;
+ const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('fmo_'))ks.push(k)}
+ ks.forEach(k=>localStorage.removeItem(k));renderHistory();alert('Dados apagados.');
+}
+
+let autoSaveTimer=null;
+let autoSaveReady=false;
+
+function debounceAutoSave(){
+  if(!autoSaveReady) return;
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer=setTimeout(()=>{
+    const date=document.getElementById('date').value;
+    if(!date) return;
+    const o=dailyObject();
+    o.autoSaved=true;
+    localStorage.setItem('fmo_diario_'+date,JSON.stringify(o));
+    const s=document.getElementById('autosaveStatus');
+    if(s){
+      const now=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+      s.textContent='• salvo automaticamente às '+now;
+    }
+    renderHistory();
+  },650);
+}
+
+function adviceItem(title,text,priority=false){
+  return '<div class="rec'+(priority?' priority':'')+'"><strong>'+title+'</strong><span>'+text+'</span></div>';
+}
+
+function updateAdvice(){
+  const anxiety=+document.getElementById('anxiety').value;
+  const stress=+document.getElementById('stress').value;
+  const mood=+document.getElementById('mood').value;
+  const energy=+document.getElementById('energy').value;
+  const connection=+document.getElementById('connection').value;
+  const sleep=+document.getElementById('sleepHours').value || null;
+  const risk=document.getElementById('risk').value;
+  const emos=checked('emotions');
+  let tips=[];
+
+  if(risk!=='nao'){
+    tips.push(adviceItem(
+      'Priorize companhia e apoio',
+      'Como você marcou pensamentos de autoagressão, desaparecer ou não querer estar vivo(a), procure uma pessoa de confiança e um serviço de saúde. Se houver risco de agir, não fique sozinho(a) e busque atendimento de urgência. O CVV atende pelo 188.',
+      true
+    ));
+    document.getElementById('adviceBox').innerHTML=tips.join('');
+    return;
+  }
+
+  if(anxiety>=7 || emos.includes('Ansiedade')){
+    tips.push(adviceItem(
+      'Respiração lenta por 1–2 minutos',
+      'Experimente inspirar suavemente pelo nariz por 4 segundos e soltar o ar por cerca de 6 segundos, sem forçar. Repita algumas vezes e observe se o corpo desacelera.'
+    ));
+    tips.push(adviceItem(
+      'Aterramento 5–4–3–2–1',
+      'Observe 5 coisas que vê, 4 que pode tocar, 3 que escuta, 2 cheiros e 1 sabor ou sensação. Isso pode ajudar a trazer a atenção para o presente.'
+    ));
+  }
+
+  if(stress>=7 || emos.includes('Raiva') || emos.includes('Frustração')){
+    tips.push(adviceItem(
+      'Faça uma pausa curta e reduza estímulos',
+      'Afaste-se por alguns minutos daquilo que está aumentando a tensão, se for possível. Alongue ombros e mandíbula, beba água e retome uma tarefa por vez.'
+    ));
+    tips.push(adviceItem(
+      'Use música de forma intencional',
+      'Escolha uma música que costume trazer sensação de calma ou acolhimento e escute por alguns minutos sem realizar outra tarefa ao mesmo tempo.'
+    ));
+  }
+
+  if(mood<=3 || emos.includes('Tristeza') || emos.includes('Solidão')){
+    tips.push(adviceItem(
+      'Escolha uma ação pequena e possível',
+      'Em dias difíceis, uma meta mínima pode ser suficiente: tomar banho, abrir a janela, comer algo, caminhar alguns minutos ou organizar apenas uma pequena tarefa.'
+    ));
+    tips.push(adviceItem(
+      'Não carregue tudo sozinho(a)',
+      'Considere mandar uma mensagem simples para alguém de confiança: “Hoje não estou muito bem. Você pode conversar comigo um pouco?”'
+    ));
+  }
+
+  if(connection<=3){
+    tips.push(adviceItem(
+      'Aproxime-se de alguém seguro',
+      'Mesmo um contato breve pode ser útil: mensagem, ligação, conversa presencial ou permanecer perto de alguém com quem você se sinta acolhido(a).'
+    ));
+  }
+
+  if(energy<=3){
+    tips.push(adviceItem(
+      'Respeite o nível de energia',
+      'Reduza a exigência do dia e escolha uma prioridade essencial. Se puder, combine descanso com um movimento leve, como alongar ou caminhar alguns minutos.'
+    ));
+  }
+
+  if(sleep!==null && sleep>0 && sleep<6){
+    tips.push(adviceItem(
+      'Seu sono merece atenção',
+      'Você registrou poucas horas de sono. Hoje, tente favorecer uma rotina mais tranquila antes de dormir, reduzir estímulos perto do horário de descanso e evitar transformar o cansaço em cobrança.'
+    ));
+  }
+
+  if(tips.length===0){
+    tips.push(adviceItem(
+      'Continue observando o que faz bem',
+      'Se o dia estiver relativamente estável, aproveite para registrar o que ajudou: pessoas, hábitos, lugares, músicas, pausas ou atividades. Isso cria um repertório pessoal para dias mais difíceis.'
+    ));
+    tips.push(adviceItem(
+      'Uma prática breve de presença',
+      'Faça três respirações lentas e pergunte a si mesmo(a): “O que eu preciso agora e qual é a menor ação que posso realizar para cuidar disso?”'
+    ));
+  }
+
+  document.getElementById('adviceBox').innerHTML=tips.slice(0,5).join('');
+}
+
+function moodEmoji(v){
+  v=+v;
+  if(v>=8)return '😄';
+  if(v>=6)return '🙂';
+  if(v>=4)return '😐';
+  if(v>=2)return '😟';
+  return '😞';
+}
+
+function formatDay(dateStr){
+  const [y,m,d]=dateStr.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit'});
+}
+
+function svgLinePoints(data,key,x0,y0,w,h){
+  if(data.length===1){
+    const y=y0+h-(+data[0][key]/10)*h;
+    return (x0+w/2)+','+y;
+  }
+  return data.map((o,i)=>{
+    const x=x0+(i/(data.length-1))*w;
+    const y=y0+h-(+o[key]/10)*h;
+    return x+','+y;
+  }).join(' ');
+}
+
+function renderWeekDashboard(){
+  const all=allDaily().filter(o=>o.date).sort((a,b)=>a.date.localeCompare(b.date));
+  const data=all.slice(-7);
+  const box=document.getElementById('weekDashboard');
+  if(!box)return;
+  if(!data.length){
+    box.innerHTML='<div class="notice">Ainda não há registros suficientes. Conforme você preencher o diário, os altos e baixos aparecerão aqui.</div>';
+    return;
+  }
+
+  const avg=k=>(data.reduce((s,o)=>s+(+o[k]||0),0)/data.length).toFixed(1);
+  const best=data.reduce((a,b)=>(+b.mood||0)>(+a.mood||0)?b:a,data[0]);
+  const hard=data.reduce((a,b)=>(+b.mood||0)<(+a.mood||0)?b:a,data[0]);
+
+  const W=900,H=360,x0=55,y0=25,cw=810,ch=260;
+  const keys=[
+    ['mood','Humor','#0b3c66'],
+    ['anxiety','Ansiedade','#b35c69'],
+    ['energy','Energia','#3f705d'],
+    ['stress','Estresse','#a97936']
+  ];
+
+  let grid='';
+  for(let v=0;v<=10;v+=2){
+    const y=y0+ch-(v/10)*ch;
+    grid+=`<line x1="${x0}" y1="${y}" x2="${x0+cw}" y2="${y}" stroke="#dfe8f0" stroke-width="1"/>`;
+    grid+=`<text x="${x0-12}" y="${y+4}" text-anchor="end" font-size="12" fill="#607080">${v}</text>`;
+  }
+  let xlabels='';
+  data.forEach((o,i)=>{
+    const x=data.length===1?x0+cw/2:x0+(i/(data.length-1))*cw;
+    xlabels+=`<text x="${x}" y="${y0+ch+28}" text-anchor="middle" font-size="12" fill="#607080">${formatDay(o.date)}</text>`;
+  });
+  let lines='';
+  keys.forEach(([key,label,color])=>{
+    const pts=svgLinePoints(data,key,x0,y0,cw,ch);
+    lines+=`<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    data.forEach((o,i)=>{
+      const x=data.length===1?x0+cw/2:x0+(i/(data.length-1))*cw;
+      const y=y0+ch-(+o[key]/10)*ch;
+      lines+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${color}"><title>${label}: ${o[key]}/10 em ${o.date}</title></circle>`;
+    });
+  });
+
+  const legend=keys.map(([k,l,c])=>`<span class="legend-item"><span class="legend-dot" style="background:${c}"></span>${l}</span>`).join('');
+  const faces=data.map(o=>`<div class="face-day"><span class="emoji">${moodEmoji(o.mood)}</span><strong>${o.mood}/10</strong><small>${formatDay(o.date)}</small></div>`).join('');
+
+  box.innerHTML=`
+    <div class="week-summary">
+      <div class="week-stat"><strong>${avg('mood')}/10</strong>Humor médio</div>
+      <div class="week-stat"><strong>${avg('anxiety')}/10</strong>Ansiedade média</div>
+      <div class="week-stat"><strong>${moodEmoji(best.mood)} ${best.mood}/10</strong>Dia mais leve: ${formatDay(best.date)}</div>
+      <div class="week-stat"><strong>${moodEmoji(hard.mood)} ${hard.mood}/10</strong>Dia mais difícil: ${formatDay(hard.date)}</div>
+    </div>
+    <div class="chart-box">
+      <strong style="color:var(--navy)">Altos e baixos da semana</strong>
+      <div class="chart-legend">${legend}</div>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico semanal de humor, ansiedade, energia e estresse">
+        ${grid}${xlabels}${lines}
+      </svg>
+    </div>
+    <div>
+      <strong style="color:var(--navy)">Meu humor em figuras</strong>
+      <div class="week-faces">${faces}</div>
+    </div>
+  `;
+}
+
+function attachSmartFeatures(){
+  document.querySelectorAll('#diario input,#diario textarea,#diario select').forEach(el=>{
+    el.addEventListener('input',()=>{debounceAutoSave();updateAdvice();});
+    el.addEventListener('change',()=>{debounceAutoSave();updateAdvice();});
+  });
+  document.querySelectorAll('#emotions input,#needs input,#body input,#coping input').forEach(el=>{
+    el.addEventListener('change',()=>{debounceAutoSave();updateAdvice();});
+  });
+  autoSaveReady=true;
+  updateAdvice();
+  renderWeekDashboard();
+}
+
+toggleRisk();renderHistory();
+attachSmartFeatures();
+</script>
+</body>
+</html>
